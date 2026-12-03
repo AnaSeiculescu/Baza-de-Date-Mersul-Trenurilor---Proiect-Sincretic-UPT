@@ -122,3 +122,21 @@ CREATE TABLE orar_trenuri (
         ora_sosire IS NOT NULL OR ora_plecare IS NOT NULL
     )
 );
+
+CREATE TABLE bilete (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id_tren INTEGER NOT NULL,
+    id_statie_urcare INTEGER NOT NULL,
+    id_statie_coborare INTEGER NOT NULL,
+    id_tip_loc INTEGER NOT NULL,
+    data_calatoriei DATE NOT NULL,
+    data_vanzarii TIMESTAMP NOT NULL,
+    pret NUMERIC(10, 2) NOT NULL,
+
+    FOREIGN KEY (id_tren) REFERENCES trenuri(id),
+    FOREIGN KEY (id_statie_urcare) REFERENCES statii(id),
+    FOREIGN KEY (id_statie_coborare) REFERENCES statii(id),
+    FOREIGN KEY (id_tip_loc) REFERENCES tipuri_locuri(id),
+
+    CONSTRAINT check_pret_nenegativ CHECK (pret >= 0)
+);
