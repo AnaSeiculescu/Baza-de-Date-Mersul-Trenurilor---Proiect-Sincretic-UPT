@@ -138,5 +138,5 @@ CREATE TABLE bilete (
     FOREIGN KEY (id_statie_coborare) REFERENCES statii(id),
     FOREIGN KEY (id_tip_loc) REFERENCES tipuri_locuri(id),
 
-    CONSTRAINT check_pret_nenegativ CHECK (pret >= 0)
+    CONSTRAINT check_pret_pozitiv CHECK (pret > 0)
 );
