@@ -122,3 +122,30 @@ VALUES
     (6, 11, 6, 470),
     (6, 10, 7, 485),
     (6, 9, 8, 635);
+
+
+INSERT INTO trenuri (numar, categorie, id_rang, id_ruta)
+VALUES
+    -- Ruta 1: Timisoara Nord -> Bucuresti Nord
+    ('1692', 'CFR', 2, 1),
+    ('1694', 'CFR', 1, 1),
+    ('P101', 'PRIVAT', 1, 1),
+
+    -- Ruta 2: Bucuresti Nord -> Timisoara Nord
+    ('1693', 'CFR', 2, 2),
+    ('1695', 'CFR', 1, 2),
+    ('P102', 'PRIVAT', 1, 2),
+
+    -- Ruta 3: Timisoara Nord -> Brasov
+    ('1740', 'CFR', 3, 3),
+    ('P201', 'PRIVAT', 3, 3),
+
+    -- Ruta 4: Brasov -> Timisoara Nord
+    ('1741', 'CFR', 3, 4),
+    ('P202', 'PRIVAT', 3, 4),
+
+    -- Ruta 5: Arad -> Bucuresti Nord
+    ('1820', 'CFR', 1, 5),
+
+    -- Ruta 6: Bucuresti Nord -> Arad
+    ('1821', 'CFR', 1, 6);
