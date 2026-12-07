@@ -301,3 +301,70 @@ VALUES
     (12, 6, 11, '13:55', '14:00'),
     (12, 6, 10, '14:20', '14:25'),
     (12, 6, 9, '16:10', NULL);
+
+
+INSERT INTO tren_tip_loc (id_tren, id_tip_loc, numar_locuri)
+VALUES
+    -- Tren 1692 - CFR, Regio-Express
+    (1, 1, 40),
+    (1, 2, 120),
+
+    -- Tren 1694 - CFR, Regio
+    (2, 2, 150),
+
+    -- Tren P101 - PRIVAT, Regio
+    (3, 2, 100),
+
+    -- Tren 1693 - CFR, Regio-Express
+    (4, 1, 40),
+    (4, 2, 120),
+
+    -- Tren 1695 - CFR, Regio
+    (5, 2, 150),
+
+    -- Tren P102 - PRIVAT, Regio
+    (6, 2, 100),
+
+    -- Tren 1740 - CFR, Inter-City
+    (7, 1, 40),
+    (7, 2, 100),
+    (7, 3, 30),
+
+    -- Tren P201 - PRIVAT, Inter-City
+    (8, 1, 30),
+    (8, 2, 80),
+    (8, 3, 20),
+
+    -- Tren 1741 - CFR, Inter-City
+    (9, 1, 40),
+    (9, 2, 100),
+    (9, 3, 30),
+
+    -- Tren P202 - PRIVAT, Inter-City
+    (10, 1, 30),
+    (10, 2, 80),
+    (10, 3, 20),
+
+    -- Tren 1820 - CFR, Regio
+    (11, 2, 150),
+
+    -- Tren 1821 - CFR, Regio
+    (12, 2, 150);
+
+
+INSERT INTO tarife (id_rang, id_tip_loc, pret_km)
+VALUES
+    -- Regio
+    (1, 1, 0.30),
+    (1, 2, 0.20),
+    (1, 3, 0.45),
+
+    -- Regio-Express
+    (2, 1, 0.45),
+    (2, 2, 0.30),
+    (2, 3, 0.60),
+
+    -- Inter-City
+    (3, 1, 0.60),
+    (3, 2, 0.40),
+    (3, 3, 0.75);
