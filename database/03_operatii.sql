@@ -1,3 +1,6 @@
+-- OPERATII SQL ASUPRA DATELOR
+
+
 INSERT INTO statii (nume)
 VALUES
     ('Statie Test');

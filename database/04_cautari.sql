@@ -1,3 +1,6 @@
+-- CAUTARI SI LISTARI DE TRENURI
+
+
 -- Cautam toate trenurile care au categoria CFR
 SELECT * FROM trenuri
 WHERE categorie = 'CFR';

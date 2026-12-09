@@ -1,3 +1,6 @@
+-- INTRODUCEREA DATELOR DEMONSTRATIVE
+
+
 INSERT INTO ranguri_trenuri (denumire)
 VALUES
     ('Regio'),
