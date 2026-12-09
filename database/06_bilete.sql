@@ -91,3 +91,41 @@ JOIN tren_tip_loc ttl ON t.id = ttl.id_tren
 WHERE t.numar = '1692'            -- Alegem trenul 1692
     AND tl.id = 2;                -- Alegem tipul de loc Clasa II
 -- Interogarea verifica daca tipul de loc este oferit de tren, NU daca mai exista locuri libere pentru o anumita calatorie.
+
+
+-- Calcularea pretului final al unui bilet
+-- Calculam pretul unui bilet pentru trenul 1692, de la Caransebes la Craiova, la Clasa II
+-- Ne folosim logica din cele 2 interogari anterioare
+SELECT
+    t.numar AS tren,                  -- Numarul trenului
+    tl.denumire AS tip_loc,           -- Tipul de loc
+    su.km_de_la_start AS km_urcare,   -- Kilometrii statiei de urcare
+    sc.km_de_la_start AS km_coborare, -- Kilometrii statiei de coborare
+    sc.km_de_la_start - su.km_de_la_start AS distanta_km,
+    tr.pret_km,                       -- Tariful pe kilometru
+    (sc.km_de_la_start - su.km_de_la_start) * tr.pret_km AS pret_bilet
+
+FROM trenuri t
+
+JOIN statii_rute su ON t.id_ruta = su.id_ruta
+    -- Identificam statia de urcare pe ruta trenului
+
+JOIN statii_rute sc ON t.id_ruta = sc.id_ruta
+    -- Identificam statia de coborare pe ruta trenului
+
+JOIN tarife tr ON t.id_rang = tr.id_rang
+    -- Identificam tarifele corespunzatoare rangului trenului
+
+JOIN tipuri_locuri tl ON tr.id_tip_loc = tl.id
+    -- Identificam tipul de loc corespunzator tarifului
+
+JOIN tren_tip_loc ttl ON t.id = ttl.id_tren
+    AND tl.id = ttl.id_tip_loc
+    -- Verificam daca trenul ofera tipul de loc ales
+
+WHERE t.numar = '1692'
+    AND su.id_statie = 3              -- Caransebes
+    AND sc.id_statie = 6              -- Craiova
+    AND tl.id = 2                     -- Clasa II
+    AND su.ordine < sc.ordine;        -- Urcarea trebuie sa fie inaintea coborarii
+-- Interogarea nu verifica daca trenul si opreste in ambele statii
