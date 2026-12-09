@@ -63,3 +63,35 @@ JOIN statii s ON o.id_statie = s.id
 WHERE s.nume = 'Timisoara Nord'
     AND o.ora_plecare BETWEEN '08:00' AND '12:00'
 ORDER BY o.ora_plecare ASC;
+
+
+-- Un tren Regio-Express nu ar trebui sa opreasca in toate statiile de pe ruta lui
+-- Verificam ca un tren Regio-Express apare in rezultatele cautarii de plecari si sosiri NUMAI pentru statiile in care opreste efectiv
+-- NU pentru TOATE statiile de pe ruta sa
+-- Alegem sa cautam trenul 1692 (Regio-Express) care circula pe ruta Timisoara-Nord -> Bucuresti, dar NU OPRESTE in Lugoj
+
+-- Verificam plecarile din Lugoj
+SELECT
+    t.numar,
+    s.nume AS statie,
+    o.ora_plecare
+FROM orar_trenuri o
+JOIN trenuri t ON o.id_tren = t.id
+JOIN statii s ON o.id_statie = s.id
+WHERE s.nume = 'Lugoj'
+     AND t.numar = '1692'
+     AND o.ora_plecare IS NOT NULL;
+-- Rezultat: zero randuri
+
+-- Verificam sosirile in Lugoj
+SELECT
+    t.numar,
+    s.nume AS statie,
+    o.ora_sosire
+FROM orar_trenuri o
+JOIN trenuri t ON o.id_tren = t.id
+JOIN statii s ON o.id_statie = s.id
+WHERE s.nume = 'Lugoj'
+     AND t.numar = '1692'
+     AND o.ora_sosire IS NOT NULL;
+-- Rezultat: zero randuri
