@@ -129,3 +129,30 @@ WHERE t.numar = '1692'
     AND tl.id = 2                     -- Clasa II
     AND su.ordine < sc.ordine;        -- Urcarea trebuie sa fie inaintea coborarii
 -- Interogarea nu verifica daca trenul si opreste in ambele statii
+
+
+-- Inregistram in tabelul bilete cateva date demonstrative
+-- Folosim trenurile, statiile, tipurile de locuri si tarifele inserate deja
+-- Pentru fiecare bilet pretul este calculat cu formula: Pret bilet = Distanta (km) x Tarif (lei/km)
+INSERT INTO bilete (
+    id_tren,
+    id_statie_urcare,
+    id_statie_coborare,
+    id_tip_loc,
+    data_calatoriei,
+    data_vanzarii,
+    pret
+)
+VALUES
+    -- Tren 1692, Caransebes -> Craiova, Clasa II
+    (1, 3, 6, 2, '2026-12-15', '2026-12-09 10:30:00', 63.00),
+
+    -- Tren 1694, Timisoara Nord -> Lugoj, Clasa II
+    (2, 1, 2, 2, '2026-12-16', '2026-12-09 11:00:00', 12.00),
+
+    -- Tren 1740, Timisoara Nord -> Brasov, Clasa I
+    (7, 1, 14, 1, '2026-12-17', '2026-12-10 09:15:00', 312.00),
+
+    -- Tren P201, Arad -> Brasov, Cuseta
+    (8, 9, 14, 3, '2026-12-18', '2026-12-10 14:20:00', 348.75);
+-- Toate exemplele folosesc statii in care trenurile opresc, si tipuri de locuri oferite de trenurile respective
