@@ -95,3 +95,22 @@ WHERE s.nume = 'Lugoj'
      AND t.numar = '1692'
      AND o.ora_sosire IS NOT NULL;
 -- Rezultat: zero randuri
+
+
+-- Cautam trenurile care sosesc intr-o statie aleasa,
+-- pentru o data solicitata si intr-un interval orar specificat
+-- Folosim orarul zilnic fix al trenurilor
+-- Afisam numarul trenului, statia, data ceruta si ora sosirii
+-- Ordonam rezultatele cronologic
+
+SELECT
+    t.numar,
+    s.nume AS statie,
+    DATE '2026-12-15' AS data_sosirii,
+    o.ora_sosire
+FROM orar_trenuri o
+JOIN trenuri t ON o.id_tren = t.id
+JOIN statii s ON o.id_statie = s.id
+WHERE s.nume = 'Brasov'
+    AND o.ora_sosire BETWEEN '08:00' AND '12:00'
+ORDER BY o.ora_sosire ASC;
